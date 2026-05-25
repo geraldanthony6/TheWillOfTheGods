@@ -3,9 +3,18 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "PlayerWorldPawn.h"
 #include "GameFramework/Actor.h"
 #include "BaseWorldNode.generated.h"
+
+class APlayerWorldPawn;
+
+UENUM(BlueprintType)
+enum class ENodeType : uint8
+{
+	NORMAL,
+	SHOP,
+	BARRACKS,
+};
 
 USTRUCT(BlueprintType)
 struct FNodeData
@@ -47,6 +56,9 @@ protected:
 	UPROPERTY(EditAnywhere)
 	FNodeData NodeData;
 	
+	UPROPERTY(EditAnywhere)
+	ENodeType NodeType;
+	
 	// Functions
 	UFUNCTION()
 	void OnClicked(UPrimitiveComponent* TouchedActor, FKey ButtonPressed);
@@ -58,5 +70,8 @@ public:
 	// Functions
 	UFUNCTION()
 	FNodeData GetNodeData(){return NodeData;}
+	
+	UFUNCTION()
+	ENodeType GetNodeType() const {return NodeType;}
 
 };

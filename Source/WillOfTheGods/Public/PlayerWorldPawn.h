@@ -9,7 +9,7 @@
 #include "GameFramework/Pawn.h"
 #include "PlayerWorldPawn.generated.h"
 
-class UBaseWorld;
+class ABaseWorldNode;
 
 UCLASS()
 class WILLOFTHEGODS_API APlayerWorldPawn : public APawn
@@ -22,6 +22,9 @@ public:
 	
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	
+	UFUNCTION()
+	UPlayerWorldInventory* GetPlayerWorldInventory(){return PlayerWorldInventoryComponent;}
 
 protected:
 	// Variables
@@ -33,6 +36,9 @@ protected:
 	
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<UFloatingPawnMovement> PlayerMovementComponent;
+	
+	UPROPERTY(EditAnywhere)
+	TObjectPtr<UPlayerWorldInventory> PlayerWorldInventoryComponent;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TObjectPtr<UPlayerWorldHUD> PlayerWorldHUD;
@@ -55,6 +61,6 @@ public:
 	void Move(FVector TargetLocation);
 	
 	UFUNCTION()
-	void SetupPlayerOnNewNode(ABaseWorldNode* NewNode);
+	void SetupPlayerOnNewNode(ABaseWorldNode* NewNode, ENodeType NewNodeType);
 	
 };

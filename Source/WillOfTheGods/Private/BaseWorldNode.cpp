@@ -2,6 +2,7 @@
 
 
 #include "BaseWorldNode.h"
+#include "Public/PlayerWorldPawn.h"
 
 // Sets default values
 ABaseWorldNode::ABaseWorldNode()
@@ -26,7 +27,7 @@ void ABaseWorldNode::OnClicked(UPrimitiveComponent* TouchedActor, FKey ButtonPre
 {
 	UE_LOG(LogTemp, Warning, TEXT("Clicked node"));
 	
-	PlayerWorldPawn->SetupPlayerOnNewNode(this);
+	PlayerWorldPawn->SetupPlayerOnNewNode(this, NodeType);
 }
 
 // Called every frame

@@ -2,12 +2,12 @@
 
 
 #include "PlayerWorldPawn.h"
-
 #include "BaseAIController.h"
 #include "AI/NavigationSystemBase.h"
 #include "Blueprint/AIBlueprintHelperLibrary.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "BaseWorldNode.h"
+#include "PlayerWorldInventory.h"
 
 class UNavigationSystemV1;
 // Sets default values
@@ -24,6 +24,8 @@ APlayerWorldPawn::APlayerWorldPawn()
 	
 	PlayerMovementComponent = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("PlayerMovementComponent"));
 	
+	PlayerWorldInventoryComponent = CreateDefaultSubobject<UPlayerWorldInventory>(TEXT("PlayerWorldInventoryComponent"));	
+	
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 	AIControllerClass = ABaseAIController::StaticClass();
 }
@@ -33,24 +35,26 @@ void APlayerWorldPawn::Move(FVector TargetLocation)
 	if (ABaseAIController* AIController = Cast<ABaseAIController>(GetController()))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Moving Player Controller"));
-		DesiredLocation = TargetLocation;
+		AIController->MoveToLocation(TargetLocation);
 		bPlayerMovementEnabled = true;
 	}
 }
 
-void APlayerWorldPawn::SetupPlayerOnNewNode(ABaseWorldNode* NewNode)
+void APlayerWorldPawn::SetupPlayerOnNewNode(ABaseWorldNode* NewNode, ENodeType NewNodeType)
 {
 	// Move to new node
 	Move(NewNode->GetActorLocation());
 	
 	// Once we reach the new node display the information for that node in the HUD
-	PlayerWorldHUD->SetNodeInformation(NewNode->GetNodeData().NodeName, NewNode->GetNodeData().NodeDescription);
+	PlayerWorldHUD->SetNodeInformation(NewNode->GetNodeData().NodeName, NewNode->GetNodeData().NodeDescription, NewNodeType);
 }
 
 // Called when the game starts or when spawned
 void APlayerWorldPawn::BeginPlay()
 {
 	Super::BeginPlay();
+	
+	PlayerWorldHUD->UpdatePlayerInventoryUI(PlayerWorldInventoryComponent);
 }
 
 // Called every frame
@@ -58,19 +62,19 @@ void APlayerWorldPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	
-	if (bPlayerMovementEnabled)
+	/*if (bPlayerMovementEnabled)
 	{	
 		if (ABaseAIController* AIController = Cast<ABaseAIController>(GetController()))
 		{
 			AIController->MoveToLocation(DesiredLocation);
 		}
-	}
+	}*/
 	
-	if (bPlayerMovementEnabled && FVector::Dist(DesiredLocation, GetActorLocation()) < 50.0f)
+	/*if (bPlayerMovementEnabled && FVector::Dist(DesiredLocation, GetActorLocation()) < 50.0f)
 	{
 		bPlayerMovementEnabled = false;
 		DesiredLocation = FVector::Zero();
-	}
+	}*/
 }
 
 // Called to bind functionality to input
