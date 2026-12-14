@@ -72,6 +72,15 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UCanvasPanel> BarracksPanel;
 	
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UButton> ArcherButton;
+	
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UButton> SwordsmanButton;
+	
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UButton> BruteButton;
+	
 	// Functions
 	virtual void NativeConstruct() override;
 	
@@ -86,6 +95,15 @@ protected:
 	
 	UFUNCTION()
 	void OnWoodClicked();
+	
+	UFUNCTION()
+	void OnArcherButtonClicked();
+	
+	UFUNCTION()
+	void OnSwordsmanButtonClicked();
+	
+	UFUNCTION()
+	void OnBruteButtonClicked();
 	
 	
 };

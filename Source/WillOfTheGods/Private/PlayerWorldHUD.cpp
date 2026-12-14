@@ -61,6 +61,18 @@ void UPlayerWorldHUD::OnWoodClicked()
 	}
 }
 
+void UPlayerWorldHUD::OnArcherButtonClicked()
+{
+}
+
+void UPlayerWorldHUD::OnSwordsmanButtonClicked()
+{
+}
+
+void UPlayerWorldHUD::OnBruteButtonClicked()
+{
+}
+
 void UPlayerWorldHUD::UpdatePlayerInventoryUI(UPlayerWorldInventory* PlayerWorldInventory)
 {
 	PlayerGoldAmountTextBlock->SetText(FText::AsNumber(PlayerWorldInventory->GetPlayerWorldInventoryData().CurrentGoldAmount));
